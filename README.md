@@ -9,16 +9,14 @@ The root of this repository explains the template package itself. The reusable f
 - [`template/AGENTS.md`](./template/AGENTS.md): baseline agent operating rules for a target project.
 - [`template/README.md`](./template/README.md): source-of-truth and context-loading guide intended for the target project.
 - [`template/.codex/config.toml`](./template/.codex/config.toml): optional project-level Codex config with a small starter set of MCP servers. Remove entries you do not want in the target project.
-- [`template/.codex/workflows/`](./template/.codex/workflows): reusable Codex workflow guides.
-- [`template/.codex/templates/`](./template/.codex/templates): reusable templates referenced by those workflows.
-- [`template/.codex/skills/`](./template/.codex/skills): reusable review and quality-check skills.
+- [`template/.agents/skills/`](./template/.agents/skills): reusable delivery, review, and quality skills with their supporting resources.
 
 ## How To Use It
 
 1. Copy the contents of [`template/`](./template) into the root of your project.
 2. Review `AGENTS.md` and `README.md` first, then adjust them to match your stack, workflows, and constraints.
 3. Review `.codex/config.toml` and remove any MCP servers or Codex settings you do not want before using the template in a target project.
-4. Update the docs in `docs/` and `.codex/` so they describe your actual project rather than this starter baseline.
+4. Update the docs and skills so they describe your actual project rather than this starter baseline.
 5. Remove parts you will not maintain. A smaller, accurate setup is better than a larger stale one.
 
 ## What To Customize First
@@ -26,8 +24,7 @@ The root of this repository explains the template package itself. The reusable f
 - Project goal and scope in `README.md`
 - Stack- or framework-specific rules in `AGENTS.md`
 - Optional MCP servers and Codex settings in `.codex/config.toml`
-- Delivery workflow in `.codex/workflows/spec-driven-delivery.md`
-- Workflow templates in `.codex/templates/`
+- Spec-driven delivery skills in `.agents/skills/`
 - Any skills that reference tools, directories, or workflows your project does not use
 
 ## Repo Layout
@@ -36,10 +33,10 @@ The root of this repository explains the template package itself. The reusable f
 .
 ├── README.md
 └── template/
+    ├── .agents/
+    │   └── skills/
     ├── .codex/
-    │   ├── skills/
-    │   ├── templates/
-    │   └── workflows/
+    │   └── config.toml
     ├── AGENTS.md
     ├── README.md
     └── docs/

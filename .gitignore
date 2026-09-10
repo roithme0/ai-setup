@@ -1,8 +1,2 @@
-/template/docs/specs/backend/*
-!/template/docs/specs/backend/.gitkeep
-
-/template/docs/specs/cross-service/*
-!/template/docs/specs/cross-service/.gitkeep
-
-/template/docs/specs/frontend/*
-!/template/docs/specs/frontend/.gitkeep
+/template/docs/specs/*
+!/template/docs/specs/.gitkeep

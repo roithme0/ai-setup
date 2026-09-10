@@ -24,6 +24,8 @@ List the features that define the project. Keep this section short and ordered b
 
 ## Workflows
 
-Use workflows only when explicitly prompted to do so by the user.
+Use workflow skills only when explicitly invoked by the user.
 
-- Spec-Driven Delivery Workflow (`/.codex/workflows/spec-driven-delivery.md`)
+- `$prepare-spec`: pressure-test a scoped change and create or refine its lightweight spec.
+- `$deliver-spec`: plan and implement an approved spec continuously, pausing only for material exceptions.
+- `$review-delivery`: perform the final spec-conformance, validation, and broader codebase review.
