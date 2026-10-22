@@ -9,7 +9,7 @@ Perform an evidence-based final review of a completed spec delivery. Keep the in
 
 ## Workflow
 
-1. Read the repository guidance, delivered spec, delivery plan, related artifacts, and implementation diff or touched code.
+1. Read the repository guidance, delivered spec in `.agents/specs/`, delivery plan in `.agents/plans/`, related artifacts in `.agents/concepts/` or the other artifact folders, and implementation diff or touched code. Resolve paths from the target repository root. If required artifacts are unavailable, report the conformance gap rather than inferring their contents.
 2. Read [references/review-criteria.md](references/review-criteria.md) and apply each relevant review lane proportionally to the change.
 3. Run safe, relevant validation needed to confirm or challenge the recorded delivery results.
 4. Trace every acceptance criterion to implementation and evidence. Do not treat a checked plan item as proof.

@@ -3,8 +3,8 @@
 Status: draft
 Confirmation: <Pending, or reference to user confirmation of material decisions and any explicit delegation.>
 Date: YYYY-MM-DD
-Related concept: <filename or "None">
-Related specs: <filenames or "None">
+Related concept: <relative Markdown link to a file in ../concepts/, or "None">
+Related specs: <relative Markdown links to spec files, or "None">
 
 ## Outcome
 

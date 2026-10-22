@@ -45,7 +45,7 @@ A spec is ready for delivery when:
 
 ## Spec Maintenance
 
-- Store specs in the repository's established spec location and follow its naming conventions. If none exist, use `docs/specs/YYYY-MM-DD-<short-kebab-title>.md`.
-- Link a related concept when the spec realizes part of a broader accepted direction.
+- Store specs in `.agents/specs/` relative to the target repository root. Follow existing filename conventions there; otherwise use `YYYY-MM-DD-<short-kebab-title>.md`.
+- Use relative Markdown links to related concepts and specs, including across artifact folders.
 - Remove resolved questions and empty optional sections instead of preserving placeholders.
 - Do not silently change an approved decision. Return to sparring and make the change visible.

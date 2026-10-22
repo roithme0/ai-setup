@@ -10,6 +10,7 @@ The root of this repository explains the template package itself. The reusable f
 - [`template/README.md`](./template/README.md): source-of-truth and context-loading guide intended for the target project.
 - [`template/.codex/config.toml`](./template/.codex/config.toml): optional project-level Codex config with a small starter set of MCP servers. Remove entries you do not want in the target project.
 - [`template/.agents/skills/`](./template/.agents/skills): reusable delivery, review, and quality skills with their supporting resources.
+- `template/.agents/concepts/`, `template/.agents/plans/`, and `template/.agents/specs/`: scaffolded folders for temporary, gitignored implementation artifacts. Cleanup is manual after implementation and final review; permanent documentation must never reference or depend on generated files in these folders.
 
 ## How To Use It
 
@@ -34,12 +35,14 @@ The root of this repository explains the template package itself. The reusable f
 ├── README.md
 └── template/
     ├── .agents/
-    │   └── skills/
+    │   ├── concepts/
+    │   ├── plans/
+    │   ├── skills/
+    │   └── specs/
     ├── .codex/
     │   └── config.toml
     ├── AGENTS.md
-    ├── README.md
-    └── docs/
+    └── README.md
 ```
 
 ## Maintainer Notes

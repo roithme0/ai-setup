@@ -1,6 +1,6 @@
 ---
 name: concept-creator
-description: Develop and maintain product or architecture concepts through interactive discussion and iterative markdown updates. Use when Codex should pressure-test an idea, compare alternatives, surface conflicts, evaluate integration into the current workspace or nested repos, and create or keep updating a concept document, typically under `docs/concepts/` or the repo's equivalent concept folder.
+description: Develop temporary product or architecture concepts in `.agents/concepts/` through interactive discussion and iterative markdown updates. Use to pressure-test an idea, compare alternatives, surface conflicts, and evaluate integration into the current workspace or nested repos.
 ---
 
 # Concept Creator
@@ -13,9 +13,7 @@ Develop the concept in chat first, then keep the written concept synchronized wi
    - Read `AGENTS.md`, `README.md`, and any directly relevant workflow docs before non-trivial work.
    - Honor local collaboration rules, clarification limits, and edit gates.
 
-2. Discover the local concept conventions before drafting.
-   - Prefer the folder named by the user.
-   - Otherwise inspect the repo for the concept-doc location, usually `docs/concepts/` or a close equivalent.
+2. Store concepts in `.agents/concepts/` relative to the target repository root.
    - Sample a few existing concept docs to infer filename shape, title style, section patterns, tone, and expected level of detail.
    - Preserve the local house style when it is clear.
 
@@ -63,11 +61,11 @@ Prefer short sections with decisive wording. Keep prose dense and concrete.
 
 - Reuse the local naming convention when one exists.
 - If the repo commonly prefixes concept docs with a date, follow that convention.
-- If there is no visible convention, use a clear kebab-case concept filename and place it in the repo's concept-doc folder.
+- If there is no visible convention, use `.agents/concepts/<short-kebab-title>.md`.
 
 ## Guardrails
 
-- Do not assume the current workspace's folder layout is universal; rediscover it in each repo.
+- Resolve the target repository root before writing, including in workspaces with nested repositories.
 - Do not hard-wire service names or repository names into the skill instructions.
 - Do not invent consensus. Mark tentative conclusions as tentative.
 - Do not hide important tradeoffs; surface them in chat and reflect the chosen direction in the doc.
