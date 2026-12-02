@@ -7,17 +7,17 @@ description: Implement an assigned production slice or correction against an app
 
 ## Start from the assignment
 
-- Start with the approved spec, the orchestrator's delivery plan, and the assigned milestone. For a direct request, establish a delivery plan from the approved scope before implementing.
-- Read the repository guidance and affected code. Identify the acceptance criteria, compatibility requirements, and dependencies for the milestone.
+- Use the approved production spec, plan, and assigned milestone. For a direct request, plan delivery from the approved scope before implementing.
+- Read repository guidance and affected code. Identify the milestone's criteria, compatibility requirements, and dependencies.
 
 ## Implement and check
 
-- Implement the production changes. The final Documentation agent owns maintained documentation in orchestrated delivery.
+- Implement the production changes. In orchestrated delivery, Documentation owns maintained docs.
 - Resolve routine implementation choices using repository conventions. Raise ambiguity or any required change to approved behavior with the orchestrator, or with the user on a direct request. Continue unaffected work while the decision is pending.
 - Run focused checks against the affected criteria. Use development tests where useful. Test Delivery owns edits to those tests during the test phase.
 
 ## Hand off
 
-- Hand off each completed milestone as soon as its focused checks are done. Report what changed, the criteria addressed, check results, and any remaining gaps, risks, or decisions.
-- List the tests you added or materially changed, with file paths and test names where needed. State when there were none.
-- End the delegated milestone assignment at handoff. The orchestrator sends the production changes to review before advancing to the next milestone.
+- Hand off the milestone as soon as focused checks are done. Report changes, criteria addressed, check results, and remaining gaps, risks, or decisions.
+- List tests added or materially changed by file path and test name where needed. Report `None` when there were no test changes.
+- End the delegated assignment at handoff for Production Review.

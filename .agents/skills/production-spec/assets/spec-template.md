@@ -14,7 +14,7 @@ Example
 
 ## Contracts and constraints
 
-<Describe changed contracts and any existing contract details that matter to this change. State the constraints Delivery must satisfy. Link to existing requirements where useful. Omit this section when the acceptance criteria give Delivery enough detail.>
+<Describe changed contracts, relevant existing contracts, and constraints Production Delivery must satisfy. Link to existing requirements where useful. Omit when the acceptance criteria cover these details.>
 
 ## Compatibility
 

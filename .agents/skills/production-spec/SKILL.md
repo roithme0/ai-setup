@@ -7,15 +7,14 @@ description: Prepare an implementation-ready production spec and resolve materia
 
 ## Resolve the scope
 
-- Read the assignment, repository guidance, and relevant code and contracts.
-- Identify the intended outcome, affected entry points, and behavior that must be preserved.
+- Read the assignment, repository guidance, and relevant code and contracts to identify the outcome, affected entry points, and behavior to preserve.
 - Resolve routine choices using repository conventions. Route material decisions to the orchestrator for delegated work or to the user for direct requests.
-- Record approval or delegated authority alongside each material decision. Resolve open material choices before handoff.
+- Settle material decisions before handoff and record the approval or delegated authority for each.
 
 ## Write the spec
 
 - Use the [template](assets/spec-template.md) to write the spec in the target repository's `specs/` directory.
-- Give each independently assessable outcome a stable acceptance criterion ID. Cover failure, recovery, state changes, and side effects where they affect acceptance.
+- Write acceptance criteria for material outcomes, including failure, recovery, state changes, and side effects where relevant.
 - Specify the behavior, contracts, and constraints Production Delivery must satisfy. Leave routine implementation choices to Production Delivery, sequencing to the delivery plan, and test case design to Test Spec.
 
 ## Hand off

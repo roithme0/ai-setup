@@ -4,7 +4,7 @@
 
 ## Test cases
 
-<List one independently failing behavior per case and reference the acceptance criterion IDs. Where relevant, cite existing tests as candidate coverage and note any partial coverage or changed expectations. Keep the case in the spec for Test Delivery to verify.>
+<Use one independently failing behavior per case. Reference the acceptance criterion IDs. Cite candidate tests and note partial coverage or changed expectations where relevant. Include each case even when an existing test may cover it.>
 
 - **TC-1** (`AC-1`, <test layer>). Given <starting condition>, when <action or input>, expect <observable result>.
 
