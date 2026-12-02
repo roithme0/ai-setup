@@ -7,7 +7,7 @@ description: Create or refine an implementation-ready spec for a scoped software
 
 ## Establish the direction
 
-Read repository guidance and inspect relevant code, docs, specs, and contracts. If the direction is still broad or spans multiple possible changes, use concept work first. Discuss the intended outcome, scope, UX, contracts, and integration impact. For frontend work, use the [frontend test guidance](../../../docs/development/frontend-testing.md#frontend-test-guidance) to identify outcomes the spec must make explicit.
+Read repository guidance and inspect relevant code, docs, specs, and contracts. If the direction is still broad or spans multiple possible changes, use concept work first. Discuss the intended outcome, scope, UX, contracts, and integration impact.
 
 Separate confirmed decisions, repository facts, and proposals. Resolve routine mechanics from established conventions. For material product, scope, UX, architecture, compatibility, or migration choices, obtain caller approval or explicit authority to decide. The caller is the user for direct invocation and the supervisor for delegated preparation. The supervisor can approve within the user's authorized scope and escalates choices beyond it. Record approvals and decisions made under delegated authority. Keep unresolved choices and recommendations with their tradeoffs under Open Questions.
 
