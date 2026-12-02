@@ -1,9 +1,9 @@
 ---
-name: prepare-spec
-description: Prepare an implementation-ready production spec and resolve material decisions. Use when asked to specify a scoped software change or assigned the Prepare role.
+name: production-spec
+description: Prepare an implementation-ready production spec and resolve material decisions. Use when asked to specify a scoped software change or assigned the Production Spec role.
 ---
 
-# Prepare Spec
+# Production Spec
 
 ## Resolve the scope
 
@@ -16,7 +16,7 @@ description: Prepare an implementation-ready production spec and resolve materia
 
 - Use the [template](assets/spec-template.md) to write the spec in the target repository's `specs/` directory.
 - Give each independently assessable outcome a stable acceptance criterion ID. Cover failure, recovery, state changes, and side effects where they affect acceptance.
-- Specify the behavior, contracts, and constraints Delivery must satisfy. Leave routine implementation choices to Delivery, sequencing to the delivery plan, and test case design to the test track.
+- Specify the behavior, contracts, and constraints Production Delivery must satisfy. Leave routine implementation choices to Production Delivery, sequencing to the delivery plan, and test case design to Test Spec.
 
 ## Hand off
 

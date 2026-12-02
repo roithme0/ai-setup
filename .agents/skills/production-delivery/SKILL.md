@@ -1,9 +1,9 @@
 ---
-name: deliver-spec
-description: Implement an assigned production slice or correction against an approved spec. Use for production Delivery assignments or direct requests to implement an approved spec.
+name: production-delivery
+description: Implement an assigned production slice or correction against an approved spec. Use for Production Delivery assignments or direct requests to implement an approved spec.
 ---
 
-# Deliver Spec
+# Production Delivery
 
 ## Start from the assignment
 
