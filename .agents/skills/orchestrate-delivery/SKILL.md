@@ -12,11 +12,11 @@ For each assignment, launch the named role with the newest available model in it
 | Role | Model family | Skill |
 | --- | --- | --- |
 | Production Spec | Sol | [production-spec](../production-spec/SKILL.md) |
-| Test Spec | Sol | `test-spec` (planned) |
+| Test Spec | Sol | [test-spec](../test-spec/SKILL.md) |
 | Production Delivery | Terra | [production-delivery](../production-delivery/SKILL.md) |
 | Production Review | Sol | [production-review](../production-review/SKILL.md) |
-| Test Delivery | Terra | `test-delivery` (planned) |
-| Test Review | Sol | `test-review` (planned) |
+| Test Delivery | Terra | [test-delivery](../test-delivery/SKILL.md) |
+| Test Review | Sol | [test-review](../test-review/SKILL.md) |
 | Documentation | Sol | [docs](../docs/SKILL.md) |
 
 ## Prepare the specs and milestones
@@ -32,8 +32,8 @@ For each assignment, launch the named role with the newest available model in it
 
 ## Deliver and review tests
 
-- After all production milestones pass review, assign Test Delivery one milestone at a time in order. Supply the test spec and relevant production changes with each assignment.
-- Have Test Review check each milestone's test implementation. Send test findings back to Test Delivery and have Test Review recheck the fixes before advancing. Route production defects through Production Delivery and Production Review, then recheck the affected tests.
+- After all production milestones pass review, assign Test Delivery one milestone at a time in order. Supply the test spec, assigned case IDs, and relevant production changes with each assignment.
+- Give Test Review the test spec, assigned case IDs, and Test Delivery handoff to review each milestone's tests. Send test findings back to Test Delivery and have Test Review recheck the fixes before advancing. Route production defects through Production Delivery and Production Review, then recheck the affected tests.
 
 ## Update documentation and close
 
