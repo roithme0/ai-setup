@@ -19,4 +19,5 @@ description: Implement an assigned production slice or correction against an app
 ## Hand off
 
 - Hand off each completed milestone as soon as its focused checks are done. Report what changed, the criteria addressed, check results, and any remaining gaps, risks, or decisions.
+- List the tests you added or materially changed, with file paths and test names where needed. State when there were none.
 - End the delegated milestone assignment at handoff. The orchestrator sends the production changes to review before advancing to the next milestone.
