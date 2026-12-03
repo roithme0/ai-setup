@@ -9,6 +9,7 @@ description: Derive regression test cases from an approved production spec. Use 
 
 - Use the approved production spec, assigned scope, and repository guidance. Check existing contracts for expected behavior and supported interfaces for feasibility.
 - Apply the [shared test design rules](../../references/test-design.md). Cover material outcomes, including failure, recovery, and compatibility where specified.
+- Assign a layer to each case. For a higher-layer case, name the specific dependency that requires it.
 - Cite existing tests as candidates when they appear to exercise the same condition and verify the same outcome. Flag partial coverage or changed expectations. Test Delivery verifies coverage against the finished implementation and decides which tests to keep or change.
 - Route unresolved behavior questions to the orchestrator, or to the user on a direct request. Record any affected criteria as gaps until resolved.
 
