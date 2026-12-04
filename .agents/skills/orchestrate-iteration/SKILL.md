@@ -1,6 +1,6 @@
 ---
 name: orchestrate-iteration
-description: Implement and verify a scoped change in a single-agent workflow. Use when the user explicitly requests the lightweight iteration workflow.
+description: Implement and verify changes in a single-agent workflow. Use by default for implementation requests unless the user explicitly selects another workflow or implementation skill.
 ---
 
 # Orchestrate Iteration
@@ -12,4 +12,4 @@ Handle the request yourself from implementation through verification and documen
 - **Documentation.** Follow the [docs skill](../docs/SKILL.md) when the change affects maintained documentation. Make those updates yourself.
 - **Closeout.** Summarize the change, verification results, and any material coverage gap.
 
-If the change needs new regression tests to be ready or requires coordination beyond this workflow, explain why and ask whether to switch to [orchestrate-delivery](../orchestrate-delivery/SKILL.md).
+If the change needs new regression tests, including when the repository requires them, or requires coordination beyond this workflow, explain why and ask whether to switch to [orchestrate-delivery](../orchestrate-delivery/SKILL.md).
