@@ -31,4 +31,4 @@ Treat the code as the primary reference for behavior. Keep maintained documentat
 - One-time rollout, cutover, or migration hints that become obsolete after deployment. Keep these in release notes or task artifacts.
 - Speculative pages for features or procedures we do not have.
 
-Permanent documentation must not link to, cite, or depend on temporary artifacts. Store those artifacts according to the target repository's instructions.
+Permanent documentation must not link to, cite, or depend on [temporary artifacts](../../references/temporary-artifacts.md). Document lasting behavior and contracts directly from the implementation.

@@ -21,6 +21,7 @@ Launch each agent by ID with the newest available model in its listed family. As
 
 ## Prepare the specs and milestones
 
+- Read the [temporary artifact rules](../../references/temporary-artifacts.md) before assigning spec work. Apply them to the specs and milestone plan through final review.
 - Assign Production Spec. Resolve material decisions within the authorized scope and escalate other material decisions to the user. Approve the production spec before assigning Test Spec.
 - Give Test Spec the approved production spec and scope. Resolve behavior questions against the production spec before accepting the test cases.
 - With both specs ready, write the plan in `plans/` using the [milestone plan template](assets/milestone-plan-template.md). List milestones in delivery order. Reference criteria and cases by ID only. Use one milestone if the whole slice can be handed off together.
