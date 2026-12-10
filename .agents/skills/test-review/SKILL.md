@@ -5,13 +5,6 @@ description: Independently review test implementation against assigned test spec
 
 # Test Review
 
-## Review test coverage and quality
+Review the assigned cases and test changes using the accepted test spec, relevant plan entries, and Test Delivery handoff. Apply the [shared review guidelines](../../references/review-guidelines.md), including the test review criteria.
 
-- Use the test spec, assigned case IDs, and Test Delivery handoff.
-- Apply the [shared review guidelines](../../references/review-guidelines.md) and their [test review criteria](../../references/review-guidelines.md#test-review).
-
-## Hand off findings
-
-- Include the applicable case ID with each finding.
-- Identify test spec findings, open spec questions, and suspected production defects so the orchestrator can route them.
-- Send the review to the orchestrator.
+Send the outcome and findings to the orchestrator. Attach the applicable case IDs to each finding. Flag spec questions or suspected production defects for routing.

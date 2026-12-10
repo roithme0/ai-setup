@@ -5,21 +5,8 @@ description: Implement an assigned production slice or correction against an app
 
 # Production Delivery
 
-## Start from the assignment
-
-- Use the approved production spec, plan, and assigned milestone.
-- Read repository guidance and affected code. Identify the milestone's criteria, compatibility requirements, and dependencies.
-
-## Implement and check
-
-- Apply the [coding conventions](../../references/coding-conventions.md) when implementing production changes.
-- Implement the production changes. Documentation owns updates to maintained docs.
-- Resolve routine implementation choices using repository conventions. Raise ambiguity or any required change to approved behavior with the orchestrator. Continue unaffected work while the decision is pending.
-- Apply the [database migration guidance](../../references/database-migrations.md) when writing or changing a database migration.
-- Run focused checks against the affected criteria. Use development tests where useful. Test Delivery owns edits to those tests during the test phase.
-
-## Hand off
-
-- Hand off the milestone as soon as focused checks are done. Report changes, criteria addressed, check results, and remaining gaps, risks, or decisions.
-- List tests added or materially changed by file path and test name where needed. Report `None` when there were no test changes.
-- End the assignment at handoff for Production Review.
+- Implement the assigned milestone or correction against the approved production spec and plan. Check its criteria, compatibility requirements, and dependencies.
+- Apply the [coding conventions](../../references/coding-conventions.md) and, when applicable, the [database migration guidance](../../references/database-migrations.md).
+- Resolve routine choices using repository conventions. Raise ambiguity or needed changes to approved behavior with the orchestrator and continue unaffected work.
+- Run focused checks against the affected criteria. Add or adapt development tests where useful. Test Delivery owns test edits during the test phase, and Documentation owns maintained doc updates.
+- End the assignment at handoff. Report changes, criteria addressed, check results, and remaining risks or blockers. List tests added, materially changed, or removed by file path and test name where needed. Report `None` when there were no test changes.

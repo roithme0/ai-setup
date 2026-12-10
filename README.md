@@ -13,15 +13,16 @@ This repository contains Codex skills, agent configuration, and development guid
 
 > Use orchestrate-iteration to add validation to the settings form and cover invalid inputs.
 
-A short brief captures the behavior, scope, and edge cases. If new test cases are needed, an implementation agent makes the change first and a test agent uses the same brief to verify the expected behavior. Otherwise, Codex works solo and adapts existing tests as needed. If new cases become necessary during implementation, Codex switches to the two-agent workflow.
+If new test cases are needed, Codex assigns production and test implementation in sequence using the same short brief and reviews each handoff. Otherwise, Codex works solo and adapts existing tests as needed. If new cases become necessary during solo work, Codex passes the work in progress into the delegated workflow.
 
 ```mermaid
 flowchart LR
-    A[Brief] --> B{New test cases needed?}
-    B -->|Yes| C[Implementation agent]
-    C --> D[Test agent]
+    B{New test cases needed?} -->|Yes| A[Write shared brief]
+    A --> C[Production implementation and review]
+    C --> D[Test implementation and review]
     D -->|Production fixes| C
     B -->|No| E[Implement solo and adapt existing tests as needed]
+    E -->|New cases needed| A
     D --> F[Verify and update docs if needed]
     E --> F
 ```
@@ -43,4 +44,4 @@ flowchart LR
     D --> E[Final validation and documentation]
 ```
 
-See the [repository agent instructions](AGENTS.md) for coding, testing, and documentation rules.
+See the [repository agent instructions](AGENTS.md) for the workspace's operating rules.
