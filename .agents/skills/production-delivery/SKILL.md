@@ -14,6 +14,7 @@ description: Implement an assigned production slice or correction against an app
 
 - Implement the production changes. In orchestrated delivery, Documentation owns maintained docs.
 - Resolve routine implementation choices using repository conventions. Raise ambiguity or any required change to approved behavior with the orchestrator, or with the user on a direct request. Continue unaffected work while the decision is pending.
+- Apply the [database migration guidance](../../references/database-migrations.md) when writing or changing a database migration.
 - Run focused checks against the affected criteria. Use development tests where useful. Test Delivery owns edits to those tests during the test phase.
 
 ## Hand off
