@@ -2,13 +2,14 @@ import argparse
 import fnmatch
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import tomllib
 from typing import NotRequired, TypedDict, cast
 
-from git_selection import files, root_at
+from .git_selection import files, root_at
 
 
 class Command(TypedDict):
@@ -137,6 +138,9 @@ def run(
         executable = entry["executable"]
         if os.sep in executable or (os.altsep and os.altsep in executable):
             executable = str(cwd / executable)
+        elif os.name == "nt":
+            # Windows gives the running interpreter's directory precedence over PATH.
+            executable = shutil.which(executable) or executable
         if os.name == "nt" and Path(executable).suffix.lower() in (".bat", ".cmd"):
             return (
                 False,

@@ -5,8 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -B \"$(git rev-parse --show-toplevel)/scripts/validation/codex_hook.py\"",
-            "commandWindows": "python -B (Join-Path (git rev-parse --show-toplevel) 'scripts/validation/codex_hook.py')"
+            "command": "ai-setup-validation-hook",
+            "commandWindows": "ai-setup-validation-hook"
           }
         ]
       }
@@ -16,8 +16,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -B \"$(git rev-parse --show-toplevel)/scripts/validation/codex_hook.py\" --groups backend",
-            "commandWindows": "python -B (Join-Path (git rev-parse --show-toplevel) 'scripts/validation/codex_hook.py') --groups backend"
+            "command": "ai-setup-validation-hook --groups backend",
+            "commandWindows": "ai-setup-validation-hook --groups backend"
           }
         ]
       }

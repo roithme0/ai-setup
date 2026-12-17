@@ -117,7 +117,7 @@ class ValidationCLI(RepoFixture):
         self.log.unlink()
         exe_name = 'fixture-python.exe' if os.name == 'nt' else 'fixture-python'
         if os.name == 'nt':
-            shutil.copy2(sys.executable, self.root / 'nested' / exe_name)
+            shutil.copy2(Path(sys.base_prefix) / Path(sys.executable).name, self.root / 'nested' / exe_name)
         else:
             wrapper = self.root / 'nested' / exe_name
             wrapper.write_text('#!/bin/sh\nexec python3 "$@"\n', encoding='utf-8')

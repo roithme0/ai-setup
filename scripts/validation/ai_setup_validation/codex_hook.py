@@ -8,8 +8,8 @@ import sys
 import tempfile
 import uuid
 
-import validate
-from git_selection import git, root_at
+from . import validate
+from .git_selection import git, root_at
 
 
 def fingerprint(root: Path) -> str:

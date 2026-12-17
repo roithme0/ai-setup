@@ -1,12 +1,14 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import unittest
 
-from validation_fixtures import RepoFixture
+from validation_fixtures import RepoFixture, installed_command
 
-HOOK = Path(__file__).resolve().parents[2] / 'scripts' / 'validation' / 'codex_hook.py'
+HOOK = installed_command('ai-setup-validation-hook')
+HOOK_EXAMPLE = Path(__file__).resolve().parents[2] / 'scripts' / 'validation' / 'hooks.example.json'
 
 
 class CodexHookTests(RepoFixture):
@@ -14,7 +16,7 @@ class CodexHookTests(RepoFixture):
         root = root or self.root
         payload = {'cwd': str(root), 'session_id': session, 'turn_id': turn,
                    'hook_event_name': event, 'stop_hook_active': active}
-        args = [sys.executable, '-B', str(HOOK)]
+        args = [str(HOOK)]
         if event == 'Stop':
             args += ['--groups', groups]
         result = subprocess.run(args, input=json.dumps(payload), cwd=root,
@@ -61,7 +63,7 @@ class CodexHookTests(RepoFixture):
         (self.root / 'prior.txt').write_text('prior', encoding='utf-8')
         self.hook('UserPromptSubmit')
         (self.root / 'new.txt').write_text('new', encoding='utf-8')
-        result = subprocess.run([sys.executable, '-B', str(HOOK), '--groups', 'lint'],
+        result = subprocess.run([HOOK, '--groups', 'lint'],
             input=json.dumps({'cwd': str(self.root), 'session_id': 'session', 'turn_id': 'turn',
                               'hook_event_name': 'Stop', 'stop_hook_active': False}),
             cwd=self.root, capture_output=True, text=True, encoding='utf-8', timeout=30)
@@ -109,27 +111,21 @@ class CodexHookTests(RepoFixture):
         self.assertEqual(len(self.calls()), 1)
         self.assertIn('systemMessage', self.hook('Stop', turn='one'))
 
-    def test_documented_registration_in_copied_repository(self) -> None:
-        import os
-        import shutil
-        source = HOOK.parent
-        destination = self.root / 'scripts' / 'validation'
-        shutil.copytree(source, destination, ignore=shutil.ignore_patterns('__pycache__'))
+    def test_documented_registration_in_consumer_repository(self) -> None:
         self.config(self.entry('backend', 'check'))
-        manual = subprocess.run([sys.executable, '-B', str(destination / 'validate.py'),
-                                 '--groups', 'backend'], cwd=self.root / 'nested',
-                                capture_output=True, text=True, encoding='utf-8', timeout=30)
+        manual = self.run_cli('--groups', 'backend', cwd=self.root / 'nested')
         self.assertEqual(manual.returncode, 0, manual.stderr)
-        registrations = json.loads((destination / 'hooks.example.json').read_text(encoding='utf-8'))['hooks']
+        registrations = json.loads(HOOK_EXAMPLE.read_text(encoding='utf-8'))['hooks']
+        env = {**os.environ, 'PATH': str(HOOK.parent) + os.pathsep + os.environ.get('PATH', '')}
         for event in ('UserPromptSubmit', 'Stop'):
             if event == 'Stop':
                 (self.root / 'changed').write_text('x', encoding='utf-8')
             record = registrations[event][0]['hooks'][0]
             command = record['commandWindows' if os.name == 'nt' else 'command']
             shell = ['powershell', '-NoProfile', '-Command', command] if os.name == 'nt' else ['sh', '-c', command]
-            payload = {'cwd': str(self.root / 'nested'), 'session_id': 'copy', 'turn_id': 'turn',
+            payload = {'cwd': str(self.root / 'nested'), 'session_id': 'consumer', 'turn_id': 'turn',
                        'hook_event_name': event, 'stop_hook_active': False}
-            result = subprocess.run(shell, input=json.dumps(payload), cwd=self.root / 'nested',
+            result = subprocess.run(shell, input=json.dumps(payload), cwd=self.root / 'nested', env=env,
                                     capture_output=True, text=True, encoding='utf-8', timeout=30)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout), {})
@@ -146,7 +142,7 @@ class CodexHookTests(RepoFixture):
         def invoke(root: Path, event: str, session: str) -> dict[str, object]:
             payload = {'cwd': str(root), 'session_id': session, 'turn_id': 'same',
                        'hook_event_name': event, 'stop_hook_active': False}
-            args = [sys.executable, '-B', str(HOOK)] + (['--groups', 'backend'] if event == 'Stop' else [])
+            args = [str(HOOK)] + (['--groups', 'backend'] if event == 'Stop' else [])
             result = subprocess.run(args, input=json.dumps(payload), cwd=root, capture_output=True, text=True, encoding='utf-8', timeout=30)
             self.assertEqual(result.returncode, 0, result.stderr)
             return json.loads(result.stdout)
@@ -266,7 +262,7 @@ class CodexHookTests(RepoFixture):
     def test_invalid_baseline_and_payload_errors(self) -> None:
         self.config(self.entry('backend', 'check'))
         self.assertIn('systemMessage', self.hook('Stop'))
-        result = subprocess.run([sys.executable, '-B', str(HOOK)], input='{', cwd=self.root,
+        result = subprocess.run([HOOK], input='{', cwd=self.root,
                                 capture_output=True, text=True, encoding='utf-8', timeout=30)
         self.assertIn('systemMessage', json.loads(result.stdout))
         for value in ('{}', '[]'):
@@ -358,7 +354,7 @@ class CodexHookTests(RepoFixture):
         self.config(self.entry('backend', 'check'))
         self.hook('UserPromptSubmit')
         payload = {'cwd': str(self.root), 'session_id': 'session', 'turn_id': 'turn', 'hook_event_name': 'Stop'}
-        result = subprocess.run([sys.executable, '-B', str(HOOK), '--groups', 'backend'],
+        result = subprocess.run([HOOK, '--groups', 'backend'],
                                 input=json.dumps(payload), cwd=self.root, capture_output=True,
                                 text=True, encoding='utf-8', timeout=30)
         self.assertIn('systemMessage', json.loads(result.stdout))
@@ -376,7 +372,7 @@ class CodexHookTests(RepoFixture):
                 (self.root / 'change').write_bytes(change)
                 payload = {'cwd': str(self.root), 'session_id': 'session', 'turn_id': turn,
                            'hook_event_name': 'Stop', 'stop_hook_active': False}
-                result = subprocess.run([sys.executable, '-B', str(HOOK), '--groups', 'backend', 'format'],
+                result = subprocess.run([HOOK, '--groups', 'backend', 'format'],
                                         input=json.dumps(payload), cwd=self.root, capture_output=True,
                                         text=True, encoding='utf-8', timeout=30)
                 self.assertEqual(json.loads(result.stdout), {})

@@ -1,18 +1,23 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import unittest
 
-ENTRY = Path(__file__).resolve().parents[2] / 'scripts' / 'validation' / 'validate.py'
+
+def installed_command(name: str) -> Path:
+    suffix = '.exe' if os.name == 'nt' else ''
+    return Path(sysconfig.get_path('scripts')) / f'{name}{suffix}'
 
 
 class RepoFixture(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory(prefix='validation fixture ')
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         subprocess.run(['git', 'init', '-q', str(self.root)], check=True, timeout=30)
         self.git('config', 'user.email', 'fixture@example.com')
         self.git('config', 'user.name', 'Fixture')
@@ -32,7 +37,7 @@ class RepoFixture(unittest.TestCase):
                 f'cwd = {json.dumps(cwd)}\n{include}\n')
 
     def run_cli(self, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, '-B', str(ENTRY), *args], cwd=cwd or self.root, capture_output=True, text=True, encoding='utf-8', timeout=30)
+        return subprocess.run([installed_command('ai-setup-validate'), *args], cwd=cwd or self.root, capture_output=True, text=True, encoding='utf-8', timeout=30)
 
     def calls(self) -> list[list[object]]:
         return [json.loads(line) for line in self.log.read_text(encoding='utf-8').splitlines()] if self.log.exists() else []
