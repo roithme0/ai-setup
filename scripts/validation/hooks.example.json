@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ai-setup-validation-hook",
+            "commandWindows": "ai-setup-validation-hook"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ai-setup-validation-hook --groups backend",
+            "commandWindows": "ai-setup-validation-hook --groups backend"
+          }
+        ]
+      }
+    ]
+  }
+}

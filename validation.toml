@@ -1,0 +1,5 @@
+[[phases.backend]]
+name = "fixtures"
+executable = "python"
+args = ["-B", "-m", "unittest", "discover", "-s", "tests/validation"]
+cwd = "."

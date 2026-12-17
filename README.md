@@ -54,3 +54,52 @@ flowchart TD
 ```
 
 See the [repository agent instructions](AGENTS.md) for the workspace's operating rules.
+
+## Run repository validation
+
+Use Python 3.11+ and Git on PATH. From the repository root, install the current checkout into your active Python environment, list configured commands, and run the same fixtures as CI.
+
+```sh
+python -m pip install ./scripts/validation
+ai-setup-validate --list
+ai-setup-validate --groups backend
+```
+
+Run `ai-setup-validate` from anywhere inside the repository. It finds `validation.toml` at the Git root and runs each command in its configured repository-relative `cwd`.
+
+Pass one or more phases or named commands to `--groups`, such as `--groups backend:fixtures`. Commands run in phase order `format`, `lint`, `contract`, `backend`, `frontend`, `e2e`, then in TOML order within each phase. The run stops at the first failure.
+
+### Install validation in another repository
+
+Add this line to a tracked `requirements-validation.txt`, replacing `FULL_COMMIT_SHA` with the full SHA of an upstream commit that includes [the package](scripts/validation/pyproject.toml).
+
+```text
+ai-setup-validation @ git+https://github.com/roithme0/ai-setup.git@FULL_COMMIT_SHA#subdirectory=scripts/validation
+```
+
+From the consumer repository root, run the same install command locally and in CI. Update the SHA in that file to upgrade the runner. Reinstall after changing the pin so it takes effect even when the package version is unchanged.
+
+```sh
+python -m pip install --force-reinstall -r requirements-validation.txt
+```
+
+Define your repository's commands in a root `validation.toml`. With Ruff installed in the active Python environment, configure a file-scoped lint command.
+
+```toml
+[[phases.lint]]
+name = "ruff"
+executable = "python"
+args = ["-m", "ruff", "check"]
+cwd = "."
+include = ["**/*.py"]
+```
+
+Run it with `ai-setup-validate --groups lint:ruff --files changed`. A `format` or `lint` command with `include` requires `--files changed` for staged and unstaged changes plus non-ignored untracked files, or `--files tracked` for files in the Git index. Patterns match case-sensitive, repository-relative paths with forward slashes. Use `*` and `?` within a segment and `**` as a full segment to match zero or more directories.
+
+The runner appends matching file paths as separate arguments relative to the command's `cwd` and skips the command when none match. Commands without `include` receive their configured arguments only. On Windows, use a native interpreter or a repository-owned wrapper for tools shipped as `.cmd` or `.bat` shims.
+
+### Enable Codex validation hooks
+
+Use [`hooks.example.json`](scripts/validation/hooks.example.json) to register `UserPromptSubmit` and `Stop` in the trusted project's `.codex/hooks.json`. Set explicit `--groups` in both platform variants of the Stop command. Launch Codex with the Python environment that contains `ai-setup-validation-hook` on PATH, then use `/hooks` to review and trust the definitions. [Codex hooks documentation](https://learn.chatgpt.com/docs/hooks)
+
+The prompt hook records the initial Git-visible state. Stop validates when that state changes during the turn, using `--files changed` for file-scoped commands across the worktree. A failed check prompts Codex to fix the issue and retries the same selection once. If the retry fails, the hook warns that validation is incomplete. Session and turn records live in `validation/codex` under the worktree's Git metadata directory.
