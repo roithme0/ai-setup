@@ -54,3 +54,39 @@ flowchart TD
 ```
 
 See the [repository agent instructions](AGENTS.md) for the workspace's operating rules.
+
+## Run repository validation
+
+Use Python 3.11+ and Git on PATH. From the repository root, list configured commands and run the same fixtures as CI.
+
+```sh
+python -B scripts/validation/validate.py --list
+python -B scripts/validation/validate.py --groups backend
+```
+
+From any subdirectory, invoke the script by its absolute path or adjust the relative path. The runner finds `validation.toml` at the Git root and runs each command in its configured repository-relative `cwd`.
+
+Pass one or more phases or named commands to `--groups`, such as `--groups backend:fixtures`. Commands run in phase order `format`, `lint`, `contract`, `backend`, `frontend`, `e2e`, then in TOML order within each phase. The run stops at the first failure.
+
+### Configure validation in a template repository
+
+Manually copy [`scripts/validation/`](scripts/validation/) into your repository and define your own commands in a root `validation.toml`. For example, with Ruff installed in the active Python environment, configure a file-scoped lint command.
+
+```toml
+[[phases.lint]]
+name = "ruff"
+executable = "python"
+args = ["-m", "ruff", "check"]
+cwd = "."
+include = ["**/*.py"]
+```
+
+Run it from the root with `python -B scripts/validation/validate.py --groups lint:ruff --files changed`. A `format` or `lint` command with `include` requires `--files changed` for staged and unstaged changes plus non-ignored untracked files, or `--files tracked` for files in the Git index. Patterns match case-sensitive, repository-relative paths with forward slashes. Use `*` and `?` within a segment and `**` as a full segment to match zero or more directories.
+
+The runner appends matching file paths as separate arguments relative to the command's `cwd` and skips the command when none match. Commands without `include` receive their configured arguments only. On Windows, use a native interpreter or a repository-owned wrapper for tools shipped as `.cmd` or `.bat` shims.
+
+### Enable Codex validation hooks
+
+Use [`hooks.example.json`](scripts/validation/hooks.example.json) to register `UserPromptSubmit` and `Stop` in the trusted project's `.codex/hooks.json`. Set explicit `--groups` in both platform variants of the Stop command. In the Codex CLI, open `/hooks` to review and trust the definitions. [Codex hooks documentation](https://learn.chatgpt.com/docs/hooks)
+
+The prompt hook records the initial Git-visible state. Stop validates when that state changes during the turn, using `--files changed` for file-scoped commands across the worktree. A failed check prompts Codex to fix the issue and retries the same selection once. If the retry fails, the hook warns that validation is incomplete. Session and turn records live in `validation/codex` under the worktree's Git metadata directory.
