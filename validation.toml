@@ -1,5 +1,2 @@
-[[phases.backend]]
-name = "fixtures"
-executable = "python"
-args = ["-B", "-m", "unittest", "discover", "-s", "tests/validation"]
-cwd = "."
+# Add project checks under this table, for example [[phases.lint]].
+[phases]
